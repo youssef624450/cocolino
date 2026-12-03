@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COCOLINO</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#090B10;--bg2:#11141D;--card:#171B27;--v:#8257F5;--b:#4285F4;--tx:#F5F5F7;--tx2:#858B9A;--bd:#252A38;--ok:#2ee58a;--or:#f4a259}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:1380px;margin:16px auto;min-height:calc(100vh - 32px);background:var(--bg2);border:1px solid var(--bd);border-radius:24px;display:grid;grid-template-columns:240px 1fr 320px;overflow:hidden}
+aside.nv{background:#0d1017;padding:26px 18px;display:flex;flex-direction:column;gap:4px}
+.logo{font-size:24px;font-weight:700;letter-spacing:-.5px;padding:0 10px 18px;background:linear-gradient(90deg,var(--v),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lbl{font-size:12px;color:var(--tx2);padding:12px 10px 4px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-size:14px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:var(--card)}.nav.on{background:linear-gradient(90deg,var(--v),var(--b));font-weight:500}
+.nav b{margin-left:auto;background:#2a2230;color:var(--or);border-radius:50%;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+.out{color:var(--tx2)}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}.ini{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--b));font-weight:600;font-size:26px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;cursor:pointer;margin-top:auto;border:0;background:var(--card);text-align:left;width:100%;font-size:14px;min-width:0}.chip.on{outline:1px solid var(--v)}
+.chip .av{width:40px;height:40px;margin:0;flex:none}.chip .ini{font-size:14px}.chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.pf label{display:block;font-size:13px;color:var(--tx2);margin-top:14px}.pf label:first-child{margin-top:0}
+.pf input,.pf textarea{width:100%;margin-top:6px;background:#0D1018;border:1px solid #303648;border-radius:12px;padding:12px 14px;outline:none;resize:vertical}.pf input:focus,.pf textarea:focus{border-color:var(--v)}.pf input[readonly]{opacity:.6}
+.pf .btn{margin-top:18px}
+main{padding:28px;min-width:0;border-right:1px solid var(--bd)}
+.crumb{font-size:14px;color:var(--tx2)}h1{font-size:36px;margin:8px 0 20px;font-weight:600;letter-spacing:-1px}
+h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.big{font-size:34px;font-weight:600;margin-top:6px}.mut{color:var(--tx2);font-size:13px}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.f input,.f select{background:var(--card);border:1px solid var(--bd);border-radius:14px;height:44px;padding:0 14px;outline:none;min-width:0}
+.f input{flex:1 1 160px}.f input:focus,.f select:focus{border-color:var(--v)}.f select option{background:var(--card)}
+.btn{background:linear-gradient(90deg,var(--v),var(--b));border:0;border-radius:14px;padding:0 20px;height:44px;font-weight:500;cursor:pointer}
+.gh{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:12px;cursor:pointer}
+.gh:hover{border-color:var(--v)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.m{text-align:center;transition:.2s}.m:hover{transform:translateY(-3px);border-color:var(--v)}
+.av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:34px;background:#10131c;border:1px solid var(--bd)}
+.pg{height:6px;background:#222838;border-radius:6px;overflow:hidden;margin:10px 0}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--b))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.tag{border-radius:20px;padding:4px 12px;font-size:12px;background:#222838;cursor:pointer;border:0;white-space:nowrap}
+.s-todo{color:var(--tx2)}.s-doing{color:var(--or)}.s-wait{color:#e8605a}.s-done{color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--v);display:inline-block;margin-right:10px}
+.side{padding:28px}.side h2{font-size:22px;margin:0 0 6px}
+.ring{position:relative;width:230px;height:230px;margin:6px auto 26px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:sp 24s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ring .c{position:absolute;inset:32px;border-radius:50%;background:var(--bg2);display:grid;place-content:center;text-align:center}
+.ring strong{font-size:46px;font-weight:600;line-height:1.1}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.st .card{padding:14px 16px}
+.st div div{font-size:28px;display:flex;gap:10px;align-items:center;margin-top:4px}.st div div::before{content:"";width:3px;height:24px;border-radius:3px;background:var(--c)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 20% 15%,rgba(130,87,245,.25),transparent 55%),radial-gradient(ellipse at 85% 85%,rgba(66,133,244,.18),transparent 50%)}
+.lb{width:100%;max-width:410px;background:var(--bg2);border:1px solid var(--bd);border-radius:26px;padding:34px;box-shadow:0 0 50px rgba(130,87,245,.18)}
+.lb label{display:block;font-size:13px;color:var(--tx2);margin-top:16px}
+.lb input{width:100%;margin-top:6px;background:#0D1018;border:1px solid #303648;border-radius:12px;padding:12px 14px;outline:none}.lb input:focus{border-color:var(--v)}
+.lb .btn{width:100%;margin-top:22px}
+.empty{color:var(--tx2);padding:18px 0;text-align:center}
+@media(max-width:1100px){.app{grid-template-columns:210px 1fr}.side{display:none}main{border:0}}
+@media(max-width:720px){.app{margin:0;border-radius:0;border:0;grid-template-columns:1fr}aside.nv{flex-direction:row;overflow-x:auto;padding:12px;align-items:center}.logo{padding:0 8px}.lbl,.out{display:none}.chip{width:auto;margin:0 0 0 auto;padding:4px}.chip span{display:none}.prof{grid-template-columns:1fr}.nav{width:auto;white-space:nowrap}main{padding:18px 14px}h1{font-size:28px}.g3,.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ring svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var ST=["todo","doing","wait","done"],SL={todo:"À faire",doing:"En cours",wait:"En attente",done:"Terminé"};
+var NAV=[["dashboard","▦","Dashboard"],["projects","◫","Projets"],["tasks","✓","Missions"],["team","☻","Équipe"],["announcements","📢","Annonces"],["admin","⚙","Administration"]];
+var D0={user:null,projects:[{n:"Refonte du portail",d:"Nouvelle interface client",p:60,pr:"Haute"},{n:"Application mobile",d:"Version iOS et Android",p:25,pr:"Moyenne"},{n:"Charte graphique",d:"Identité COCOLINO",p:100,pr:"Basse"}],tasks:[{t:"Maquettes du dashboard",s:"doing",pid:0},{t:"Intégration de la page de connexion",s:"done",pid:0},{t:"Choix des icônes",s:"todo",pid:2},{t:"Validation du nom de domaine",s:"wait",pid:1}],ann:[{t:"Bienvenue sur COCOLINO",b:"Votre espace de travail privé est ouvert.",d:"03/12/2026"}],inv:[],log:["Espace COCOLINO créé"]};
+var S;try{S=JSON.parse(localStorage.getItem("cocolino")||"null")}catch(e){S=null}
+if(!S||!S.projects)S=JSON.parse(JSON.stringify(D0));
+if(!S.members)S.members=[];if(!S.inv)S.inv=[];
+try{S.user=JSON.parse(sessionStorage.getItem("cocolino-user")||"null")}catch(e){S.user=null}
+function save(){try{sessionStorage.setItem("cocolino-user",JSON.stringify(S.user))}catch(e){}try{localStorage.setItem("cocolino",JSON.stringify(Object.assign({},S,{user:null})))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function log(a){S.log.unshift(a);S.log=S.log.slice(0,8)}
+function join(em,role){if(S.members.some(function(m){return m.email===em}))return;S.members.push({name:em.split("@")[0],email:em,role:role||(S.members.length?"Membre":"Propriétaire"),date:new Date().toLocaleDateString("fr-FR")});log("Nouveau membre : "+em)}
+function me(){var e=S.user&&S.user.email;return S.members.filter(function(m){return m.email===e})[0]||{name:S.user?S.user.name:"",email:"",role:"Membre",date:""}}
+function avatar(m){return m.photo&&/^data:image\//.test(m.photo)?`<img src="${m.photo}" alt="">`:`<div class="ini">${esc((m.name||"?").slice(0,2).toUpperCase())}</div>`}
+function inviteOf(){var h=location.hash;if(h.indexOf("#invite-")!==0)return null;return S.inv.filter(function(v){return !v.rev&&!v.used&&v.l.slice(-h.length)===h})[0]||null}
+if(S.user&&!S.members.some(function(m){return m.email===S.user.email}))join(S.user.email);
+function route(){var h=location.hash.slice(1);return (h==="profile"||NAV.some(function(n){return n[0]===h}))?h:"dashboard"}
+function go(r){location.hash=r;render()}
+var V={
+dashboard:function(){var run=S.tasks.filter(function(t){return t.s==="doing"}).length;
+return `<div class="crumb">Espace de travail</div><h1>Bonjour, ${esc(S.user.name)} 👋</h1>
+<div class="g3"><div class="card"><div class="mut">Projets</div><div class="big">${S.projects.length}</div></div><div class="card"><div class="mut">Missions en cours</div><div class="big">${run}</div></div><div class="card"><div class="mut">Membres</div><div class="big">${S.members.length}</div></div></div>
+<div class="g2"><div class="card"><h2>Activité récente</h2>${S.log.map(function(l){return `<div class="row"><span><i class="dot"></i>${esc(l)}</span></div>`}).join("")}</div>
+<div class="card"><h2>Dernière annonce</h2>${S.ann[0]?`<b>${esc(S.ann[0].t)}</b><p class="mut">${esc(S.ann[0].b)}</p>`:`<p class="mut">Aucune annonce.</p>`}<button class="btn" data-go="announcements">Voir les annonces</button></div></div>`},
+projects:function(){return `<div class="crumb">Espace de travail</div><h1>${S.projects.length} projet${S.projects.length>1?"s":""}</h1>
+<form class="f" data-form="project"><input name="n" required maxlength="80" placeholder="Nom du projet"><input name="d" maxlength="200" placeholder="Description"><select name="pr"><option>Haute</option><option selected>Moyenne</option><option>Basse</option></select><button class="btn">Créer</button></form>
+<div class="cards">${S.projects.map(function(p,i){return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(p.n)}</b><span class="mut">${p.pr}</span></div><p class="mut">${esc(p.d||"Aucune description")}</p><div class="pg"><i style="width:${p.p}%"></i></div><div class="row" style="padding:0;border:0"><span class="mut">${p.p}%</span><span><button class="gh" data-act="pp" data-i="${i}">+10%</button> <button class="gh" data-act="pd" data-i="${i}">Supprimer</button></span></div></div>`}).join("")}</div>`},
+tasks:function(){return `<div class="crumb">Espace de travail</div><h1>Missions</h1>
+<form class="f" data-form="task"><input name="t" required maxlength="120" placeholder="Nom de la mission"><select name="pid"><option value="-1">Sans projet</option>${S.projects.map(function(p,i){return `<option value="${i}">${esc(p.n)}</option>`}).join("")}</select><button class="btn">Ajouter</button></form>
+<div class="card">${S.tasks.length?S.tasks.map(function(t,i){var p=S.projects[t.pid];return `<div class="row"><div><div>${esc(t.t)}</div><div class="mut">${p?esc(p.n):"Sans projet"}</div></div><span><button class="tag s-${t.s}" data-act="ts" data-i="${i}" title="Changer le statut">${SL[t.s]}</button> <button class="gh" data-act="td" data-i="${i}">✕</button></span></div>`}).join(""):`<div class="empty">Aucune mission.</div>`}</div>`},
+team:function(){return `<div class="crumb">Équipe</div><h1 id="cnt"></h1>
+<div class="f"><input id="q" type="search" placeholder="Rechercher un membre…"><select id="pos"><option value="">Tous les rôles</option>${["Propriétaire","Administrateur","Manager","Modérateur","Membre"].map(function(r){return `<option>${r}</option>`}).join("")}</select></div><div class="cards" id="mg"></div>`},
+profile:function(){var m=me();return `<div class="crumb">Mon espace</div><h1>Mon profil</h1>
+<div class="prof"><div class="card" style="text-align:center"><div class="av" style="width:130px;height:130px;margin-bottom:14px">${avatar(m)}</div><b>${esc(m.name)}</b><div class="mut">${esc(m.title||"")}${m.title?" · ":""}${m.role}</div>
+<label class="btn" style="display:inline-grid;place-items:center;margin-top:16px;cursor:pointer">Changer la photo<input id="ph" type="file" accept="image/*" hidden></label>
+${m.photo?`<div><button class="gh" style="margin-top:10px" data-act="phr">Supprimer la photo</button></div>`:""}<p class="mut" id="phe" style="font-size:12px;margin-bottom:0"></p></div>
+<form class="card pf" data-form="profile"><label>Nom affiché<input name="n" required maxlength="40" value="${esc(m.name)}"></label><label>Fonction<input name="t" maxlength="60" placeholder="Ex. Directrice artistique" value="${esc(m.title||"")}"></label><label>À propos<textarea name="b" rows="4" maxlength="300" placeholder="Quelques mots sur toi…">${esc(m.bio||"")}</textarea></label><label>Adresse e-mail<input value="${esc(m.email)}" readonly></label><label>Rôle · membre depuis<input value="${m.role} · ${m.date}" readonly></label><button class="btn">Enregistrer</button> <button type="button" class="gh" data-act="logout">Se déconnecter</button></form></div>`},
+announcements:function(){return `<div class="crumb">Communications officielles</div><h1>Annonces</h1>
+<form class="f" data-form="ann"><input name="t" required maxlength="100" placeholder="Titre"><input name="b" required maxlength="400" placeholder="Message"><button class="btn">Publier</button></form>
+${S.ann.length?S.ann.map(function(a,i){return `<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(a.t)}</b><span class="mut">${a.d} <button class="gh" data-act="ad" data-i="${i}">✕</button></span></div><p class="mut" style="margin-bottom:0">${esc(a.b)}</p></div>`}).join(""):`<div class="empty">Aucune annonce.</div>`}`},
+admin:function(){return `<div class="crumb">Accès privé sur invitation</div><h1>Administration</h1>
+<form class="f" data-form="inv"><input name="e" type="email" required placeholder="E-mail à inviter"><select name="r"><option>Membre</option><option>Modérateur</option><option>Manager</option><option>Administrateur</option></select><button class="btn">Créer une invitation</button></form>
+<div class="card"><h2>Invitations</h2>${S.inv.length?S.inv.map(function(v,i){return `<div class="row"><div><div>${esc(v.e)} <span class="mut">· ${v.r}</span></div><div class="mut" style="word-break:break-all">${esc(v.l)}</div></div><span><span class="tag">${v.used?"Acceptée":v.rev?"Révoquée":"Active · 7 jours"}</span> ${(v.rev||v.used)?"":`<button class="gh" data-act="ir" data-i="${i}">Révoquer</button>`}</span></div>`}).join(""):`<div class="empty">Aucune invitation.</div>`}</div>
+<p class="mut">Démo : sur ce site HTML, les invitations sont simulées. Une vraie sécurité demande un serveur (voir le kit Next.js).</p>`}
+};
+function ring(){var t=S.tasks.length,d=S.tasks.filter(function(x){return x.s==="done"}).length,p=t?Math.round(d/t*100):0,P=S.projects,
+c=[["Total",P.length,"#8257F5"],["Terminés",P.filter(function(x){return x.p>=100}).length,"#3ed9c4"],["En cours",P.filter(function(x){return x.p>0&&x.p<100}).length,"#f4845f"],["En attente",P.filter(function(x){return x.p===0}).length,"#e8605a"]];
+return `<h2>Statistiques</h2><div class="ring"><svg viewBox="0 0 240 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d58a"/><stop offset=".35" stop-color="#4ee6b0"/><stop offset=".7" stop-color="#4285F4"/><stop offset="1" stop-color="#c26af5"/></linearGradient></defs><path fill="url(#g)" d="M120 8c26 2 40 20 62 30 24 10 48 28 48 62 0 30-20 46-30 70-12 28-42 64-82 62-32-2-46-26-66-44C32 170 8 150 10 118 12 84 36 70 52 50 70 28 92 6 120 8z"/></svg><div class="c"><span class="mut">Missions terminées</span><strong>${p}%</strong></div></div><h2>Projets</h2><div class="st">${c.map(function(x){return `<div class="card" style="--c:${x[2]}"><span class="mut">${x[0]}</span><div>${x[1]}</div></div>`}).join("")}</div>`}
+function teamFill(){var q=document.getElementById("q"),p=document.getElementById("pos");if(!q)return;
+var t=q.value.trim().toLowerCase(),r=p.value,l=S.members.filter(function(m){return(!t||m.name.toLowerCase().indexOf(t)>-1||m.email.indexOf(t)>-1)&&(!r||m.role===r)});
+document.getElementById("cnt").textContent=l.length+(l.length>1?" membres":" membre");
+document.getElementById("mg").innerHTML=l.map(function(m){return `<div class="card m"><div class="av">${avatar(m)}</div><b>${esc(m.name)}</b><div class="mut">${esc(m.title||"")}${m.title?" · ":""}${m.role}</div><div class="mut" style="font-size:11px">Depuis le ${m.date}</div></div>`}).join("")||`<div class="empty" style="grid-column:1/-1">Aucun membre pour le moment. Chaque personne qui rejoint l’espace apparaît ici automatiquement.</div>`}
+function render(){var root=document.getElementById("root");
+if(!S.user){var iv=inviteOf(),bad=location.hash.indexOf("#invite-")===0&&!iv;root.innerHTML=`<div class="login"><form class="lb" data-form="login"><div class="logo" style="font-size:30px;padding:0 0 6px">COCOLINO</div><p class="mut" style="margin:0">${iv?"Vous êtes invité·e en tant que <b>"+iv.r+"</b>. Choisissez un mot de passe pour rejoindre l’espace.":bad?"Ce lien d’invitation est invalide, expiré ou révoqué.":"Accès réservé aux membres invités."}</p><label>Adresse e-mail<input name="e" type="email" required autocomplete="email" placeholder="nom@exemple.com" ${iv?`value="${esc(iv.e)}" readonly`:""}></label><label>Mot de passe<input name="p" type="password" required minlength="4" autocomplete="current-password" placeholder="••••••••"></label><button class="btn">${iv?"Rejoindre":"Se connecter"} →</button><p class="mut" style="text-align:center;font-size:12px;margin:16px 0 0">Version démo : tout e-mail et mot de passe (4 caractères min.) fonctionne.</p></form></div>`;return}
+var r=route();
+root.innerHTML=`<div class="app"><aside class="nv"><div class="logo">COCOLINO</div><div class="lbl">Outils</div>${NAV.map(function(n){return `<button class="nav ${n[0]===r?"on":""}" data-go="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`}).join("")}<button class="chip ${r==="profile"?"on":""}" data-go="profile"><div class="av">${avatar(me())}</div><span><b>${esc(me().name)}</b><br><small class="mut">Mon profil</small></span></button><button class="nav out" data-act="logout">⇦ Déconnexion</button></aside><main>${V[r]()}</main><div class="side">${ring()}</div></div>`;
+if(r==="team"){teamFill();document.getElementById("q").oninput=teamFill;document.getElementById("pos").onchange=teamFill}}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+var a=e.target.closest("[data-act]");if(!a)return;var i=+a.dataset.i,k=a.dataset.act;
+if(k==="logout"){S.user=null}
+else if(k==="pp"){S.projects[i].p=Math.min(100,S.projects[i].p+10);log("Projet « "+S.projects[i].n+" » à "+S.projects[i].p+"%")}
+else if(k==="pd"){log("Projet « "+S.projects[i].n+" » supprimé");S.tasks.forEach(function(t){if(t.pid===i)t.pid=-1;else if(t.pid>i)t.pid--});S.projects.splice(i,1)}
+else if(k==="ts"){var t=S.tasks[i];t.s=ST[(ST.indexOf(t.s)+1)%4];log("Mission « "+t.t+" » : "+SL[t.s])}
+else if(k==="td"){S.tasks.splice(i,1)}
+else if(k==="ad"){S.ann.splice(i,1)}
+else if(k==="phr"){delete me().photo}
+else if(k==="ir"){S.inv[i].rev=true;log("Invitation révoquée : "+S.inv[i].e)}
+save();render()});
+document.addEventListener("submit",function(e){var f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();var d=new FormData(f),k=f.dataset.form;
+if(k==="login"){var em=String(d.get("e")).trim().toLowerCase(),iv=inviteOf();join(em,iv?iv.r:null);if(iv){iv.used=true;location.hash="dashboard"}S.user={name:em.split("@")[0],email:em};log("Connexion de "+em)}
+else if(k==="project"){S.projects.unshift({n:d.get("n"),d:d.get("d"),p:0,pr:d.get("pr")});log("Projet créé : "+d.get("n"))}
+else if(k==="task"){S.tasks.unshift({t:d.get("t"),s:"todo",pid:+d.get("pid")});log("Mission ajoutée : "+d.get("t"))}
+else if(k==="ann"){S.ann.unshift({t:d.get("t"),b:d.get("b"),d:new Date().toLocaleDateString("fr-FR")});log("Annonce publiée : "+d.get("t"))}
+else if(k==="profile"){var m=me();m.name=String(d.get("n")).trim()||m.name;m.title=String(d.get("t")).trim();m.bio=String(d.get("b")).trim();S.user.name=m.name;log(m.name+" a mis à jour son profil")}
+else if(k==="inv"){var id=Math.random().toString(36).slice(2,10);S.inv.unshift({e:d.get("e"),r:d.get("r"),l:location.href.split("#")[0]+"#invite-"+id,rev:false});log("Invitation créée : "+d.get("e"))}
+save();render()});
+document.addEventListener("change",function(e){if(e.target.id!=="ph")return;var f=e.target.files[0],er=document.getElementById("phe");if(!f)return;if(!/^image\//.test(f.type)){er.textContent="Choisis un fichier image.";return}
+var img=new Image(),u=URL.createObjectURL(f);img.onload=function(){var s=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=192;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(u);me().photo=c.toDataURL("image/jpeg",.82);log(me().name+" a changé sa photo");save();render()};img.onerror=function(){er.textContent="Image illisible, essaie un JPG ou PNG."};img.src=u});
+window.addEventListener("storage",function(e){if(e.key!=="cocolino"||!e.newValue)return;try{var n=JSON.parse(e.newValue);n.user=S.user;if(!n.members)n.members=[];S=n;render()}catch(x){}});
+window.addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
